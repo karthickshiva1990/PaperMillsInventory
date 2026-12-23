@@ -1,0 +1,96 @@
+﻿@using PaperMillsInventory.Models.ViewModels.Base
+@model PaperMillsInventory.Helper.Pagination.PagedResultBase
+
+@{
+    int current = Model.PageNumber;
+    int total = Model.TotalPages;
+    int window = 2;
+    var filter = ViewBag.Filter as BaseFilterViewModel;
+}
+
+<nav>
+    <ul class="pagination pagination-sm flex-wrap mb-0">
+
+        <!-- Previous -->
+        <li class="page-item @(current == 1 ? "disabled" : "")">
+            <a class="page-link"
+               asp-route-page="@(current - 1)"
+               asp-route-pageSize="@Model.PageSize"
+               asp-route-Filter.SortColumn="@filter?.SortColumn"
+               asp-route-Filter.SortDirection="@filter?.SortDirection"
+               asp-route-Filter.strSearchTerms="@filter?.strSearchTerms"
+               asp-route-Filter.CreatedDate="@filter?.CreatedDate"
+               asp-route-Filter.IsActive="@filter?.IsActive"
+               asp-route-Filter.IsExpanded="@filter?.IsExpanded">«</a>
+        </li>
+
+        <!-- First -->
+        @if (current > window + 1)
+        {
+            <li class="page-item">
+                <a class="page-link"
+                   asp-route-page="1"
+                   asp-route-pageSize="@Model.PageSize"
+                   asp-route-Filter.SortColumn="@filter?.SortColumn"
+                   asp-route-Filter.SortDirection="@filter?.SortDirection"
+                   asp-route-Filter.strSearchTerms="@filter?.strSearchTerms"
+                   asp-route-Filter.CreatedDate="@filter?.CreatedDate"
+                   asp-route-Filter.IsActive="@filter?.IsActive"
+                   asp-route-Filter.IsExpanded="@filter?.IsExpanded">1</a>
+            </li>
+            <li class="page-item disabled">
+                <span class="page-link">...</span>
+            </li>
+        }
+
+        <!-- Window -->
+        @for (int i = Math.Max(1, current - window);
+                i <= Math.Min(total, current + window); i++)
+        {
+            <li class="page-item @(i == current ? "active" : "")">
+                <a class="page-link"
+                   asp-route-page="@i"
+                   asp-route-pageSize="@Model.PageSize"
+                   asp-route-Filter.SortColumn="@filter?.SortColumn"
+                   asp-route-Filter.SortDirection="@filter?.SortDirection"
+                   asp-route-Filter.strSearchTerms="@filter?.strSearchTerms"
+                   asp-route-Filter.CreatedDate="@filter?.CreatedDate"
+                   asp-route-Filter.IsActive="@filter?.IsActive"
+                   asp-route-Filter.IsExpanded="@filter?.IsExpanded">@i</a>
+            </li>
+        }
+
+        <!-- Last -->
+        @if (current < total - window)
+        {
+            <li class="page-item disabled">
+                <span class="page-link">...</span>
+            </li>
+            <li class="page-item">
+                <a class="page-link"
+                   asp-route-page="@total"
+                   asp-route-pageSize="@Model.PageSize"
+                   asp-route-Filter.SortColumn="@filter?.SortColumn"
+                   asp-route-Filter.SortDirection="@filter?.SortDirection"
+                   asp-route-Filter.strSearchTerms="@filter?.strSearchTerms"
+                   asp-route-Filter.CreatedDate="@filter?.CreatedDate"
+                   asp-route-Filter.IsActive="@filter?.IsActive"
+                   asp-route-Filter.IsExpanded="@filter?.IsExpanded">@total</a>
+            </li>
+        }
+
+        <!-- Next -->
+        <li class="page-item @(current == total ? "disabled" : "")">
+            <a class="page-link"
+               asp-route-page="@(current + 1)"
+               asp-route-pageSize="@Model.PageSize"
+               asp-route-Filter.SortColumn="@filter?.SortColumn"
+               asp-route-Filter.SortDirection="@filter?.SortDirection" 
+               asp-route-Filter.strSearchTerms="@filter?.strSearchTerms"
+               asp-route-Filter.CreatedDate="@filter?.CreatedDate"
+               asp-route-Filter.IsActive="@filter?.IsActive"
+               asp-route-Filter.IsExpanded="@filter?.IsExpanded">»</a>
+        </li>
+
+    </ul>
+</nav>

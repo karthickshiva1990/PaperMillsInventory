@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="section dashboard">
+    <div class="row">
+        @await Component.InvokeAsync("Categories")
+@await Component.InvokeAsync("Supplier")
+@await Component.InvokeAsync("Customer")
+@await Component.InvokeAsync("Product")
+@await Component.InvokeAsync("Purchase")
+@await Component.InvokeAsync("Sales")
+
+    
+    </div>
+</section>

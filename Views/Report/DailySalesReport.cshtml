@@ -1,0 +1,222 @@
+﻿@using PaperMillsInventory.Models.ViewModels.Reports
+@model ReportIndexViewModel
+
+@{
+    ViewData["Title"] = "Daily Profit Report";
+}
+
+@functions {
+    string NextSortDirection(string column)
+    {
+        if (Model.Filter.SortColumn == column &&
+            Model.Filter.SortDirection == "asc")
+        {
+            return "desc";
+        }
+        return "asc";
+    }
+}
+
+<h5 class="card-title">Daily Profit Report </h5>
+
+<nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Dashboard">Dashboard</a></li>
+        <li class="breadcrumb-item active">Daily Profit Report</li>
+    </ol>
+</nav>
+<div class="card mb-2">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+
+        <h7 class="mb-0">
+            Filter
+        </h7>
+
+        <button class="btn btn-light btn-sm"
+                type="button" onclick="EnableFilter(this)">
+            <i class="bi bi-chevron-down"></i>
+        </button>
+
+    </div>
+
+    <!-- COLLAPSIBLE BODY -->
+    <div class="collapse @(Model.Filter.IsExpanded ? "show" : "")" id="filterCollapse">
+        <div class="card-body p-3">
+            <form method="get" asp-controller="Report" asp-action="DailySalesReport" class="row g-3">
+
+                <div class="col-md-4">
+                    <input type="date"
+                           class="form-control"
+                           id="createdDate"
+                           name="Filter.CreatedDate"
+                           value="@(Model.Filter.CreatedDate?.ToString("yyyy-MM-dd"))" />
+
+                </div>
+
+                <div class="col-md-1 d-flex align-items-end">
+                    <button type="submit" class="btn btn-success w-100">
+                        Filter
+                    </button>
+                </div>
+
+                <div class="col-md-1 d-flex align-items-end">
+                    <a asp-action="DailySalesReport"
+                       asp-controller="Report"
+                       class="btn btn-secondary w-100">
+                        Clear
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+        <table class="table table-hover" id="tblcategories">
+            <thead>
+                <tr>
+                    <th>
+                        <a class="headersorting text-center" asp-action="DailySalesReport"
+                           asp-route-Filter.SortColumn="SalesDate"
+                           asp-route-Filter.SortDirection="@NextSortDirection("SalesDate")"
+                           asp-route-Filter.strSearchTerms="@Model.Filter.strSearchTerms"
+                           asp-route-Filter.CreatedDate="@Model.Filter.CreatedDate"
+                           asp-route-Filter.IsActive="@Model.Filter.IsActive"
+                           asp-route-Filter.IsExpanded="@Model.Filter.IsExpanded"
+                           asp-route-page="1">
+                            Sales Date
+                            @if (Model.Filter.SortColumn == "SalesDate")
+                            {
+                                <i class="bi @(Model.Filter.SortDirection == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                            }
+                        </a>
+                    </th>
+                    <th>
+                        <a class="headersorting text-center" asp-action="DailySalesReport"
+                           asp-route-Filter.SortColumn="TotalCost"
+                           asp-route-Filter.SortDirection="@NextSortDirection("TotalCost")"
+                           asp-route-Filter.strSearchTerms="@Model.Filter.strSearchTerms"
+                           asp-route-Filter.CreatedDate="@Model.Filter.CreatedDate"
+                           asp-route-Filter.IsActive="@Model.Filter.IsActive"
+                           asp-route-Filter.IsExpanded="@Model.Filter.IsExpanded"
+                           asp-route-page="1">
+                            Purchase
+                            @if (Model.Filter.SortColumn == "TotalCost")
+                            {
+                                <i class="bi @(Model.Filter.SortDirection == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                            }
+                        </a>
+                    </th>
+                    <th>
+                        <a class="headersorting text-center" asp-action="DailySalesReport"
+                           asp-route-Filter.SortColumn="TotalSales"
+                           asp-route-Filter.SortDirection="@NextSortDirection("TotalSales")"
+                           asp-route-Filter.strSearchTerms="@Model.Filter.strSearchTerms"
+                           asp-route-Filter.CreatedDate="@Model.Filter.CreatedDate"
+                           asp-route-Filter.IsActive="@Model.Filter.IsActive"
+                           asp-route-Filter.IsExpanded="@Model.Filter.IsExpanded"
+                           asp-route-page="1">
+                           Sales
+                            @if (Model.Filter.SortColumn == "TotalSales")
+                            {
+                                <i class="bi @(Model.Filter.SortDirection == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                            }
+                        </a>
+                    </th>
+                   
+                    <th>
+                        <a class="headersorting text-center" asp-action="DailySalesReport"
+                           asp-route-Filter.SortColumn="Profit"
+                           asp-route-Filter.SortDirection="@NextSortDirection("Profit")"
+                           asp-route-Filter.strSearchTerms="@Model.Filter.strSearchTerms"
+                           asp-route-Filter.CreatedDate="@Model.Filter.CreatedDate"
+                           asp-route-Filter.IsActive="@Model.Filter.IsActive"
+                           asp-route-Filter.IsExpanded="@Model.Filter.IsExpanded"
+                           asp-route-page="1">
+                            Profit
+                            @if (Model.Filter.SortColumn == "Profit")
+                            {
+                                <i class="bi @(Model.Filter.SortDirection == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                            }
+                        </a>
+                    </th>
+                    <th class="text-center">Percentage %</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.DailySalesReport.Items != null && Model.DailySalesReport.Items.Any())
+                {
+                    @foreach (var item in Model.DailySalesReport.Items)
+                    {
+                        <tr>
+                            <td>@item.SalesDate.Date.ToString("dd-MM-yyyy")</td>
+                            
+                            <td>
+                                @item!.TotalCost.ToString("0.00")
+                            </td>
+                            <td>
+                                @item!.TotalSales.ToString("0.00")
+                            </td>
+                            <td>
+                                @item.Profit.ToString("0.00")
+                            </td>
+                            <td class="text-center">
+                                @item.ProfitPercentage.ToString("0.##") %
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted">
+                            No records found
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="row align-items-center mt-3">
+
+    <!-- LEFT -->
+    <div class="col-12 col-md-4 text-center text-md-start mb-2 mb-md-0">
+        <span class="text-muted">
+            Total Records: <strong>@Model!.DailySalesReport.TotalRecords</strong>
+        </span>
+    </div>
+
+    <!-- CENTER -->
+    <div class="col-12 col-md-4 text-center mb-2 mb-md-0">
+        <form method="post" class="d-inline">
+            <input type="hidden" name="Filter.IsActive" value="@(Model.Filter.IsActive ? "true" : "false")" />
+            <input type="hidden" name="Filter.strSearchTerms" value="@Model.Filter.strSearchTerms" />
+            <input type="hidden" name="Filter.CreatedDate" value="@Model.Filter.CreatedDate" />
+            <input type="hidden" name="Filter.SortColumn" value="@Model.Filter.SortColumn" />
+            <input type="hidden" name="Filter.SortDirection" value="@Model.Filter.SortDirection" />
+            <input type="hidden" name="page" value="1" />
+            <label>Page Size :</label>
+            <select name="pageSize"
+                    class="form-select form-select-sm w-auto d-inline"
+                    onchange="this.form.submit()">
+                <option value="5" selected="@(Model.DailySalesReport.PageSize == 5)">5</option>
+                <option value="10" selected="@(Model.DailySalesReport.PageSize == 10)">10</option>
+                <option value="25" selected="@(Model.DailySalesReport.PageSize == 25)">25</option>
+                <option value="50" selected="@(Model.DailySalesReport.PageSize == 50)">50</option>
+                <option value="100" selected="@(Model.DailySalesReport.PageSize == 100)">100</option>
+            </select>
+        </form>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-end">
+        @await Component.InvokeAsync(
+        "Pagination",new { model = Model.DailySalesReport, filter = Model.Filter })
+    </div>
+
+</div>

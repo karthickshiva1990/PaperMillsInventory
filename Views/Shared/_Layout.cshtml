@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>@ViewData["Title"]</title>
+    <meta content="Administration panel for plumbing website" name="description">
+    <meta content="Plumber, Plumbing, Refurishment" name="keywords">
+
+    <!-- Favicons -->
+    <link href="~/Admin/assets/img/favicon.png" rel="icon">
+    <link href="~/Admin/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+    <link href="~/Admin/assets/css/bootstrap/bootstrap.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="~/Admin/assets/vendors/boxicons/css/boxicons.css" rel="stylesheet">
+    <link href="~/Admin/assets/vendors/quill/quill.snow.css" rel="stylesheet">
+    <link href="~/Admin/assets/vendors/quill/quill.bubble.css" rel="stylesheet">
+    <link href="~/Admin/assets/vendors/remixicon/remixicon.css" rel="stylesheet">
+    <link href="~/Admin/assets/vendors/simple-datatables/style.css" rel="stylesheet">
+    <link href="~/css/site.css" rel="stylesheet" />
+    <link href="~/lib/datatables/css/datatables.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/lib/datatables/css/jquery.datatables.min.css" rel="stylesheet" />
+
+</head>
+
+<body class="">
+    <header id="header" class="header fixed-top d-flex align-items-center">
+        <div class="d-flex align-items-center justify-content-between">
+            <a asp-area="Admin" asp-controller="Home" asp-action="Dashboard" class="logo d-flex align-items-center">
+                <img src="~/Admin/assets/img/logo.png" alt="Admin Panel">
+                <span class="d-none d-lg-block">Paper Mill</span>
+            </a>
+            <i class="bi bi-list toggle-sidebar-btn"></i>
+        </div>
+
+        <nav class="header-nav ms-auto">
+            <ul class="d-flex align-items-center">
+                <li><a class="btn btn-outline-danger me-2" asp-action="Logout" asp-controller="Account"><i class="bi bi-box-arrow-right"></i></a></li>
+            </ul>
+        </nav>
+
+    </header>
+    
+    <aside id="sidebar" class="sidebar">
+
+        <ul class="sidebar-nav" id="sidebar-nav">
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" asp-controller="Home" asp-action="Dashboard" asp-area="">
+                    <i class="bi bi-display"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed has-dropdown" id="mastermenutag" href="#" onclick="EnablMasterMenuFilter(this)">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Master <i class="masterCaret bi bi-caret-down-fill"></i></span>
+                    <input type="hidden" id="toggleMasterMenu" />
+                </a>
+
+                <div class="sidebar-dropdown list-unstyled collapse ps-4" id="subMastermenu">
+                    <a class="nav-link collapsed" asp-action="Index" asp-controller="Category" asp-area="">
+                        <i class="bi bi-tags-fill"></i>
+                        <span>Categories</span>
+                    </a>
+                    <a class="nav-link collapsed" asp-action="Index" asp-controller="TransactionType" asp-area="">
+                        <i class="bi bi-credit-card"></i>
+                        <span>Transaction Types</span>
+                    </a>
+                    <a class="nav-link collapsed" asp-action="Index" asp-controller="Supplier" asp-area="">
+                        <i class="bi bi-person-fill-gear"></i>
+                        <span>Suppliers</span>
+                    </a>
+                    <a class="nav-link collapsed" asp-action="Index" asp-controller="Customer" asp-area="">
+                        <i class="bi bi-people-fill"></i>
+                        <span>Customers</span>
+                    </a>
+                    <a class="nav-link collapsed" asp-action="Index" asp-controller="Unit" asp-area="">
+                        <i class="bi bi-tags-fill"></i>
+                        <span>Units</span>
+                    </a>
+                    <a class="nav-link collapsed" asp-action="Index" asp-controller="Product" asp-area="">
+                        <i class="bi bi-boxes"></i>
+                        <span>Products</span>
+                    </a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" asp-action="Index" asp-controller="Purchase" asp-area="">
+                    <i class="bi bi-cart"></i>
+                    <span>Purchase</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" asp-action="Index" asp-controller="Sales" asp-area="">
+                    <i class="bi bi-bag"></i>
+                    <span>Sales</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" asp-action="Index" asp-controller="Stock" asp-area="">
+                    <i class="bi bi-box-fill"></i>
+                    <span>Stocks</span>
+                </a>
+            </li>
+            
+            <li class="nav-item">
+                <a class="nav-link collapsed has-dropdown" id="reportmenutag" href="#" onclick="EnablReportMenuFilter(this)">
+                    <i class="bi bi-file-spreadsheet-fill"></i>
+                    <span>Reports <i class="reportCaret bi bi-caret-down-fill"></i></span>
+                </a>
+
+                <div class="sidebar-dropdown list-unstyled collapse ps-4" id="subReportmenu">
+                    <a class="nav-link collapsed" asp-action="MonthlyReport" asp-controller="Report" asp-area="">
+                        <i class="bi bi-calendar"></i>
+                        <span>Monthly Profit</span>
+                    </a>
+                    <a class="nav-link collapsed" asp-action="DailySalesReport" asp-controller="Report" asp-area="">
+                        <i class="bi bi-calendar-day"></i>
+                        <span>Daily Profit</span>
+                    </a>
+                    <a class="nav-link collapsed" asp-action="ProductWiseReport" asp-controller="Report" asp-area="">
+                        <i class="bi bi-cart"></i>
+                        <span>Product Profit</span>
+                    </a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed has-dropdown" id="settingmenutag" href="#" onclick="EnablSettingsMenuFilter(this)">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings <i class="userCaret bi bi-caret-down-fill"></i></span>
+                </a>
+
+                <div class="sidebar-dropdown list-unstyled collapse ps-4" id="subSettingmenu">
+                    <a class="nav-link collapsed" asp-action="Index" asp-controller="Role" asp-area="">
+                        <i class="bi bi-envelope"></i>
+                        <span>Roles</span>
+                    </a>
+                    <a class="nav-link collapsed" asp-action="Index" asp-controller="Department" asp-area="">
+                        <i class="bi bi-building"></i>
+                        <span>Departments</span>
+                    </a>
+                    <a class="nav-link collapsed" asp-action="Index" asp-controller="Account" asp-area="">
+                        <i class="bi bi-person-plus-fill"></i>
+                        <span>Users</span>
+                    </a>
+                </div>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <main id="main" class="main">
+        <partial name="_DeleteConfirmPartial" />
+        @RenderBody()
+
+    </main>
+   
+
+   @*  <div class="modal fade" id="idleTimeoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title">Session Expiring</h5>
+                </div>
+
+                <div class="modal-body">
+                    <p class="mb-2">
+                        You will be logged out in
+                        <strong><span id="countdown">120</span></strong> seconds
+                    </p>
+
+                    <!-- PROGRESS BAR -->
+                    <div class="progress">
+                        <div id="countdownProgress"
+                             class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                             role="progressbar"
+                             style="width: 100%">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-success" id="stayLoggedIn">
+                        Stay Logged In
+                    </button>
+                    <a href="/Account/Logout" class="btn btn-danger">
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div> *@
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <script src="~/Admin/assets/vendors/apexcharts/apexcharts.js"></script>
+    <script src="~/Admin/assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="~/Admin/assets/vendors/chart.js/chart.umd.js"></script>
+    <script src="~/Admin/assets/vendors/echarts/echarts.js"></script>
+    <script src="~/Admin/assets/vendors/quill/quill.js"></script>
+    <script src="~/Admin/assets/vendors/simple-datatables/simple-datatables.js"></script>
+    <script src="~/Admin/assets/vendors/tinymce/tinymce.js"></script>
+    <script src="~/Admin/assets/vendors/php-email-form/validate.js"></script>
+
+ 
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/Admin/assets/js/main.js"></script>
+    <script src="~/lib/datatables/js/jquery.datatables.min.js"></script>
+
+@*    <script>
+        const idleLimit = 3 * 60 * 1000;       // 20 minutes
+        const warningTime = 1 * 60 * 1000;     // show warning at 18 mins
+        const countdownSeconds = 60;
+
+        let idleTimer, countdownTimer;
+        let remainingSeconds = countdownSeconds;
+        let warningShown = false;
+
+        const progressBar = document.getElementById("countdownProgress");
+        const countdownLabel = document.getElementById("countdown");
+
+        function resetIdleTimer() {
+            clearTimeout(idleTimer);
+            if (!warningShown) {
+                idleTimer = setTimeout(showWarning, warningTime);
+            }
+        }
+
+        function showWarning() {
+            warningShown = true;
+            remainingSeconds = countdownSeconds;
+            updateUI();
+
+            const modal = new bootstrap.Modal(
+                document.getElementById("idleTimeoutModal"),
+                { backdrop: 'static', keyboard: false }
+            );
+            modal.show();
+
+            countdownTimer = setInterval(() => {
+                remainingSeconds--;
+                updateUI();
+
+                if (remainingSeconds <= 0) {
+                    clearInterval(countdownTimer);
+                    window.location.href = "/Account/Logout";
+                }
+            }, 1000);
+        }
+
+        function updateUI() {
+            countdownLabel.innerText = remainingSeconds;
+
+            const percent = (remainingSeconds / countdownSeconds) * 100;
+            progressBar.style.width = percent + "%";
+
+            // Color transitions
+            progressBar.classList.remove("bg-success", "bg-warning", "bg-danger");
+
+            if (percent > 50) {
+                progressBar.classList.add("bg-success");
+            } else if (percent > 20) {
+                progressBar.classList.add("bg-warning");
+            } else {
+                progressBar.classList.add("bg-danger");
+            }
+        }
+
+        document.getElementById("stayLoggedIn").addEventListener("click", () => {
+            fetch('/Account/KeepAlive')
+                .then(() => {
+                    clearInterval(countdownTimer);
+                    bootstrap.Modal.getInstance(
+                        document.getElementById("idleTimeoutModal")
+                    ).hide();
+
+                    warningShown = false;
+                    resetIdleTimer();
+                });
+        });
+
+        // Reset on user activity
+        ['click', 'mousemove', 'keydown', 'scroll'].forEach(evt =>
+            document.addEventListener(evt, resetIdleTimer)
+        );
+
+        resetIdleTimer();
+    </script> *@
+  
+    @await Component.InvokeAsync("Notyf");
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

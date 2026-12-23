@@ -1,0 +1,122 @@
+﻿@using PaperMillsInventory.Models.ViewModels.Account
+@model SignUpViewModel
+
+@{
+    ViewData["Title"] = @ViewBag.btnName + " User";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div>
+    <h5 class="card-title">Add New User</h5>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Dashboard" asp-controller="Home">Dashboard</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Account">Users</a></li>
+            <li class="breadcrumb-item active">@ViewBag.btnName</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form class="row g-3" method="post" asp-action="Create" asp-controller="Account">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="UserID" />
+            <input type="hidden" asp-for="CreatedBy" />
+            <input type="hidden" asp-for="CreatedDate" />
+            <div style="padding: 20px 0 0 0"></div>
+            <div class="row g-3">
+
+                <!-- Product -->
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="Name" class="form-control" placeholder="Name" />
+                        <label asp-for="Name">Name</label>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="UserName" class="form-control" placeholder="Username" />
+                        <label asp-for="UserName">Username</label>
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row g-3 mt-2">
+
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input asp-for="Email" class="form-control" placeholder="Email" />
+                        <label asp-for="Email">Email</label>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <select asp-for="RoleID"
+                                asp-items="Model.RoleList"
+                                class="form-select">
+                            <option value="">-- Select Role --</option>
+                        </select>
+                        <label asp-for="RoleID">Role</label>
+                        <span asp-validation-for="RoleID" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <select asp-for="DepartID"
+                                asp-items="Model.DepartmentList"
+                                class="form-select">
+                            <option value="">-- Select Department --</option>
+                        </select>
+                        <label asp-for="DepartID">Department</label>
+                        <span asp-validation-for="DepartID" class="text-danger"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row g-3">
+
+                <!-- Product -->
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Password" value="@Model.Password" />
+                        <label asp-for="Password">Password</label>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm Password" value="@Model.ConfirmPassword" />
+                        <label asp-for="ConfirmPassword">Confirm Password</label>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-check" style="padding-top:33px">
+                        <input asp-for="IsChecked" class="form-check-input" type="checkbox" value="true">
+                        <label asp-for="IsChecked" class="form-check-label">Active</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">@ViewBag.btnName</button>
+                <button type="reset" class="btn btn-secondary">Reset</button>
+            </div>
+        </form><!-- End floating Labels Form -->
+
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

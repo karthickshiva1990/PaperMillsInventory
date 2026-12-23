@@ -1,0 +1,195 @@
+﻿@using PaperMillsInventory.Models.ViewModels.Purchase
+@model PurchaseHeaderViewModel
+
+@{
+    ViewData["Title"] = @ViewBag.btnName + " Purchase";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div>
+    <h5 class="card-title">Add New Product</h5>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Dashboard" asp-controller="Home">Dashboard</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Purchase">Purchase List</a></li>
+            <li class="breadcrumb-item active">@ViewBag.btnName Purchase</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form class="row g-3" method="post" asp-action="Create" asp-controller="Purchase">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="HeaderID" />
+            <input type="hidden" asp-for="CreatedBy" />
+            <input type="hidden" asp-for="CreatedDate" />
+            <input type="hidden" id="detailsCount" value="@Model.Details.Count" />
+            <div style="padding: 20px 0 0 0"></div>
+            <div class="row g-3">
+
+                <!-- Product -->
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="datetime-local"
+                               asp-for="HeaderDate"
+                               value="@Model.HeaderDate.ToString("yyyy-MM-ddTHH:mm")"
+                               class="form-control" />
+                        <label asp-for="HeaderDate">Purchase Date</label>
+                        <span asp-validation-for="HeaderDate" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Supplier -->
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <select asp-for="SupplierID"
+                                asp-items="Model.SupplierList"
+                                class="form-select">
+                            <option value="">-- Select Supplier --</option>
+                        </select>
+                        <label asp-for="SupplierID">Supplier</label>
+                        <span asp-validation-for="SupplierID" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <select asp-for="TransactionID"
+                                asp-items="Model.TransactionTypeList"
+                                class="form-select">
+                            <option value="">-- Select TransactionType --</option>
+                        </select>
+                        <label asp-for="TransactionID">Transaction Type</label>
+                        <span asp-validation-for="TransactionID" class="text-danger"></span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row g-3">
+                <div class="mt-3">
+                    <div class="col-12 text-end">
+                        <a href="#" onclick="addRow()"
+                           class="btn btn-success mb-3">
+                            + Add Item
+                        </a>
+                    </div>
+                </div>
+
+                <table class="table table-bordered" id="itemsTable">
+                    <thead>
+                        <tr>
+                            <th class="text-center" width="200px">Product</th>
+                            <th class="text-center" width="150px">Qty</th>
+                            <th class="text-center" width="200px">Units</th>
+                            <th class="text-center" width="150px">Cost</th>
+                            <th class="text-center" width="150px">Amount</th>
+                            <th class="text-center" width="10px"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+
+                        @for (int i = 0; i < Model.Details.Count(); i++)
+                        {
+                            <tr>
+                                <input type="hidden" asp-for="Details[i].Id" />
+                                <input type="hidden" asp-for="Details[i].HeaderID" />
+                                <input type="hidden" asp-for="Details[i].DetailID" />
+                                <input type="hidden" asp-for="Details[i].IsDeleted" class="isDeleted" />
+                                <td>
+                                    <select asp-for="Details[i].ProductID"
+                                            asp-items="Model.ProductsList"
+                                            class="form-select product">
+                                        <option value="">-- Select Product --</option>
+                                    </select>
+                                    <span asp-validation-for="Details[i].ProductID" class="text-danger"></span>
+                                </td>
+                                <td>
+                                    <input asp-for="Details[i].Quantity" type="number" class="form-control text-end qty" placeholder="Quantity">
+                                    <span asp-validation-for="Details[i].Quantity" class="text-danger"></span>
+                                </td>
+                                <td>
+                                    @* <input asp-for="Details[i].Units" type="text" class="form-control units" placeholder="Units" readonly> *@
+                                    <select asp-for="Details[i].Unit"
+                                            asp-items="Model.Units"
+                                            class="form-select unit">
+                                        <option value="">-- Select Unit --</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input asp-for="Details[i].Cost" type="number" class="form-control text-end cost" placeholder="Cost">
+                                </td>
+                                <td>
+                                    <input asp-for="Details[i].Amount" type="number" class="form-control text-end amount" placeholder="Amount" readonly>
+                                </td>
+                                <td class="text-center">
+                                    @if (Model.Details.Count > 0)
+                                    {
+                                        <button type="button" class="btn btn-danger btn-sm"
+                                                onclick="removeRow(this)">
+                                            X
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+
+                        <tr id="norecords" class="@(Model.Details.Count > 0 ? "grandTotalHide" : "")">
+                            <td colspan="6" class="text-center fw-bold">
+                                Please click Add Item button to add Purchase Details
+                            </td>
+                        </tr>
+
+                    </tbody>
+                    <tfoot>
+                        <tr id="trgrandTotal" class="@(Model.Details.Count == 0 ? "grandTotalHide" : "")">
+                            <td colspan="4" class="text-end fw-bold">
+                                Grand Total
+                            </td>
+                            <td class="text-end fw-bold">
+                                <span id="TotalAmount">@Model.TotalAmount.ToString("N2")</span>
+                            </td>
+                            <td></td>
+                        </tr>
+
+                    </tfoot>
+                </table>
+            </div>
+            <div class="text-center">
+                <button type="submit" id="submitbtn" class="btn btn-primary">@ViewBag.btnName</button>
+                <button type="reset" class="btn btn-secondary">Reset</button>
+            </div>
+        </form><!-- End floating Labels Form -->
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<script>
+    window.productsList = @Html.Raw(
+        System.Text.Json.JsonSerializer.Serialize(
+            Model!.ProductsList!.Select(p => new {
+                value = p.Value,
+                text = p.Text
+            })
+        )
+    );
+
+     window.UnitsList = @Html.Raw(
+        System.Text.Json.JsonSerializer.Serialize(
+            Model!.Units!.Select(p => new {
+                value = p.Value,
+                text = p.Text
+            })
+        )
+    );
+</script>
+
+<script type="text/javascript" src="~/js/Purchase/Purchase.js"></script>
+
