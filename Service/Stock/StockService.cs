@@ -111,7 +111,7 @@ namespace PaperMillsInventory.Service.Stock
                 stocks.createddate = DateTime.Now;
             }
 
-            stocks.updateddate = DateTime.Now;
+            stocks.updatedDate = DateTime.Now;
             stocks.updatedby = user;
 
             return stocks;
