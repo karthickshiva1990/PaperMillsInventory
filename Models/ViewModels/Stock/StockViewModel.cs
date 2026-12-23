@@ -31,7 +31,7 @@ namespace PaperMillsInventory.Models.ViewModels.Stock
 
         public string? updatedby { get; set; }
 
-        public DateTime? updateddate { get; set; }
+        public DateTime? updatedDate { get; set; }
 
     }
 
